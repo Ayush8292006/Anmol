@@ -7,6 +7,7 @@ export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [sortBy, setSortBy] = useState('featured')
+  const [viewMode, setViewMode] = useState('horizontal') // 'horizontal' or 'grid'
 
   const filtered = PRODUCTS.filter(product => {
     const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory
@@ -89,7 +90,30 @@ export default function Shop() {
         </div>
       </div>
 
-      {/* Product Grid */}
+      {/* View Switcher for Mobile */}
+      <div className="flex items-center justify-between text-xs sm:hidden px-1">
+        <span className="text-stone-500 font-medium">Showing {filtered.length} products</span>
+        <div className="flex items-center gap-1 bg-white border border-anmol-subtle p-0.5 rounded-lg">
+          <button
+            onClick={() => setViewMode('horizontal')}
+            className={`px-2.5 py-1 rounded text-[11px] font-semibold ${
+              viewMode === 'horizontal' ? 'bg-anmol-red text-white' : 'text-stone-600'
+            }`}
+          >
+            ☰ Horizontal
+          </button>
+          <button
+            onClick={() => setViewMode('grid')}
+            className={`px-2.5 py-1 rounded text-[11px] font-semibold ${
+              viewMode === 'grid' ? 'bg-anmol-red text-white' : 'text-stone-600'
+            }`}
+          >
+            ▦ 2-Col
+          </button>
+        </div>
+      </div>
+
+      {/* Product List / Grid */}
       {filtered.length === 0 ? (
         <div className="py-16 text-center space-y-3">
           <p className="font-serif font-bold text-lg text-anmol-soil">No products match your search</p>
@@ -100,10 +124,16 @@ export default function Shop() {
             Reset filters
           </button>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      ) : viewMode === 'horizontal' ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {filtered.map(product => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} layout="horizontal" />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          {filtered.map(product => (
+            <ProductCard key={product.id} product={product} layout="grid" />
           ))}
         </div>
       )}

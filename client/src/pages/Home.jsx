@@ -43,6 +43,7 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [heroPackView, setHeroPackView] = useState('front') // front, lifestyle, table, back
   const [activeFaq, setActiveFaq] = useState(0)
+  const [mobileViewMode, setMobileViewMode] = useState('horizontal') // 'horizontal' (row cards), 'carousel' (swipe shelf), 'grid' (2-cols)
 
   // Filter products
   const filteredProducts = activeCategory === 'all'
@@ -423,50 +424,130 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Group Filter Chips */}
-          <div className="grid grid-cols-3 sm:flex items-center gap-1 sm:gap-1.5 bg-anmol-cream border border-anmol-subtle p-1 sm:p-1.5 rounded-xl w-full sm:w-auto">
-            <button
-              onClick={() => setActiveCategory('all')}
-              className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all ${
-                activeCategory === 'all'
-                  ? 'bg-anmol-soil text-white shadow-xs'
-                  : 'text-stone-600 hover:text-anmol-soil'
-              }`}
-            >
-              All (9)
-            </button>
-            <button
-              onClick={() => setActiveCategory('human-food')}
-              className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all ${
-                activeCategory === 'human-food'
-                  ? 'bg-anmol-red text-white shadow-xs'
-                  : 'text-stone-600 hover:text-anmol-red'
-              }`}
-            >
-              Human Food (5)
-            </button>
-            <button
-              onClick={() => setActiveCategory('feed')}
-              className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all ${
-                activeCategory === 'feed'
-                  ? 'bg-anmol-soil text-white shadow-xs'
-                  : 'text-stone-600 hover:text-anmol-soil'
-              }`}
-            >
-              Feed & Bran (4)
-            </button>
+          {/* Group Filter Chips & Mobile View Mode Switcher */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full sm:w-auto">
+            {/* Category Filter Chips */}
+            <div className="grid grid-cols-3 sm:flex items-center gap-1 sm:gap-1.5 bg-anmol-cream border border-anmol-subtle p-1 sm:p-1.5 rounded-xl">
+              <button
+                onClick={() => setActiveCategory('all')}
+                className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all ${
+                  activeCategory === 'all'
+                    ? 'bg-anmol-soil text-white shadow-xs'
+                    : 'text-stone-600 hover:text-anmol-soil'
+                }`}
+              >
+                All (9)
+              </button>
+              <button
+                onClick={() => setActiveCategory('human-food')}
+                className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all ${
+                  activeCategory === 'human-food'
+                    ? 'bg-anmol-red text-white shadow-xs'
+                    : 'text-stone-600 hover:text-anmol-red'
+                }`}
+              >
+                Human Food (5)
+              </button>
+              <button
+                onClick={() => setActiveCategory('feed')}
+                className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center whitespace-nowrap transition-all ${
+                  activeCategory === 'feed'
+                    ? 'bg-anmol-soil text-white shadow-xs'
+                    : 'text-stone-600 hover:text-anmol-soil'
+                }`}
+              >
+                Feed & Bran (4)
+              </button>
+            </div>
+
+            {/* Mobile View Mode Switcher (Horizontal Row, Carousel Swipe, 2-Col Grid) */}
+            <div className="flex items-center justify-between sm:justify-end gap-1.5 bg-white border border-anmol-subtle p-1 rounded-xl text-xs">
+              <span className="text-[10px] font-semibold text-stone-500 pl-1.5 sm:hidden">
+                View:
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setMobileViewMode('horizontal')}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all flex items-center gap-1 ${
+                    mobileViewMode === 'horizontal'
+                      ? 'bg-anmol-red text-white shadow-xs'
+                      : 'text-stone-600 hover:bg-anmol-cream'
+                  }`}
+                  title="Horizontal Row Cards (Image on left, details on right)"
+                >
+                  <span>☰ Horizontal</span>
+                </button>
+
+                <button
+                  onClick={() => setMobileViewMode('carousel')}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all flex items-center gap-1 ${
+                    mobileViewMode === 'carousel'
+                      ? 'bg-anmol-red text-white shadow-xs'
+                      : 'text-stone-600 hover:bg-anmol-cream'
+                  }`}
+                  title="Horizontal Swipe Carousel"
+                >
+                  <span>↔ Swipe</span>
+                </button>
+
+                <button
+                  onClick={() => setMobileViewMode('grid')}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all flex items-center gap-1 ${
+                    mobileViewMode === 'grid'
+                      ? 'bg-anmol-red text-white shadow-xs'
+                      : 'text-stone-600 hover:bg-anmol-cream'
+                  }`}
+                  title="2-Column Grid"
+                >
+                  <span>▦ 2-Col</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
-          ))}
-        </div>
+        {/* Dynamic Products Display Based on Selected Layout */}
+        {mobileViewMode === 'carousel' ? (
+          /* 1. HORIZONTAL SWIPE CAROUSEL */
+          <div className="space-y-6">
+            <div className="flex items-center justify-between text-xs text-stone-500 px-1">
+              <span>👉 Swipe horizontally to view all products:</span>
+              <span className="font-bold text-anmol-red">{filteredProducts.length} items</span>
+            </div>
+
+            <div className="flex overflow-x-auto gap-3.5 snap-x pb-4 pt-1 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+              {filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  layout="carousel"
+                />
+              ))}
+            </div>
+          </div>
+        ) : mobileViewMode === 'horizontal' ? (
+          /* 2. HORIZONTAL ROW CARDS (Clean Mobile App Style) */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                layout="horizontal"
+              />
+            ))}
+          </div>
+        ) : (
+          /* 3. 2-COLUMN GRID (Never 1-Column) */
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                layout="grid"
+              />
+            ))}
+          </div>
+        )}
 
         {/* Note on Prices */}
         <div className="bg-anmol-cream-card border border-anmol-subtle rounded-xl p-4 text-xs text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-3">
